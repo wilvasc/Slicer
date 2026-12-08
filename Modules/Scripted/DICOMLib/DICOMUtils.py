@@ -8,11 +8,17 @@ import contextlib
 import logging
 import os
 
+from typing import TYPE_CHECKING
+
 import ctk
 import qt
 import vtk
 
 import slicer
+
+if TYPE_CHECKING:
+    # Only for type annotations; imported at run time inside the functions that use it.
+    import requests
 
 #########################################################
 #

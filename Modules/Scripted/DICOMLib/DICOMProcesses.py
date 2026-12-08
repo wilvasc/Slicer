@@ -11,6 +11,7 @@ import subprocess
 import time
 
 from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 import ctk
 import qt
@@ -18,6 +19,12 @@ import qt
 import slicer
 
 from DICOMLib.DICOMUtils import getGlobalDICOMAuth
+
+if TYPE_CHECKING:
+    # Only for type annotations; imported at run time inside the functions that use them.
+    import dicomweb_client
+    import requests
+    from requests.auth import HTTPBasicAuth
 
 #########################################################
 #
