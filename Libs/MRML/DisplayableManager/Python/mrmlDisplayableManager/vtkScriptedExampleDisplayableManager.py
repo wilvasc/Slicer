@@ -48,6 +48,10 @@
 #     - The list of logic internally used by the qSlicerLayoutManager should be removed and
 #     the list from the MRMLApplicationLogic used instead.
 
+import vtk
+
+import slicer
+
 
 class vtkScriptedExampleDisplayableManager:
     def __init__(self, parent):
@@ -60,7 +64,7 @@ class vtkScriptedExampleDisplayableManager:
 
     def GetMRMLSceneEventsToObserve(self):
         print("vtkScriptedExampleDisplayableManager - GetMRMLSceneEventsToObserve")
-        sceneEvents = vtkIntArray()
+        sceneEvents = vtk.vtkIntArray()
         sceneEvents.InsertNextValue(slicer.vtkMRMLScene.NodeAddedEvent)
         sceneEvents.InsertNextValue(slicer.vtkMRMLScene.NodeRemovedEvent)
         return sceneEvents

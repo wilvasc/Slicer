@@ -22,7 +22,7 @@ import os
 import sys
 import tempfile
 
-from SlicerAppTesting import EXIT_SUCCESS, runSlicer
+from SlicerAppTesting import EXIT_FAILURE, EXIT_SUCCESS, runSlicer
 
 """
 This test verifies that a scripted module can modify `sys.path` during
@@ -55,7 +55,7 @@ if __name__ == "__main__":
 
     if len(sys.argv) != 2:
         print(os.path.basename(sys.argv[0]) + " /path/to/Slicer")
-        exit(EXIT_FAILURE)
+        sys.exit(EXIT_FAILURE)
 
     temporaryModuleDirPath = tempfile.mkdtemp().replace("\\", "/") + "/lib/Slicer-X.Y/qt-scripted-modules"
     os.makedirs(temporaryModuleDirPath, exist_ok=True)
