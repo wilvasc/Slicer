@@ -68,7 +68,6 @@ extend-ignore = [
   "F405",    # name may be undefined, or defined from star import
   "F541",    # f-string without any placeholders
   "F811",    # Redefinition of unused `module` from line N
-  "F821",    # Undefined name
   "F841",    # Local variable is assigned to but never used
 
   "G002",    # Logging statement uses `%`
@@ -141,3 +140,12 @@ convention = "pep257"
 "Modules/*/__init__.py" = ["F401"]
 "Extensions/*/__init__.py" = ["F401"]
 "Utilities/*/__init__.py" = ["F401"]
+
+# Undefined name (F821): these scripts are run by Slicer with `slicer`, `vtk`, ... already
+# injected into __main__, or define names with exec(), so they have no import to check.
+# Do not add new files here: import `slicer` / `vtk` explicitly instead.
+"Libs/MRML/Core/Documentation/generate_default_color_node_property_table.py" = ["F821"]
+"Modules/Loadable/Markups/Testing/Python/MarkupsCurveCoordinateFrameTest.py" = ["F821"]
+"Modules/Loadable/Markups/Testing/Python/MarkupsCurveMeasurementsTest.py" = ["F821"]
+"Modules/Loadable/Markups/Testing/Python/MarkupsSceneViewRestoreTestSimple.py" = ["F821"]
+"Base/Python/tests/test_PythonManager.py" = ["F821"]
