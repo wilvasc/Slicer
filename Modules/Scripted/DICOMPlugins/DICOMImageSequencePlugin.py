@@ -249,7 +249,7 @@ class DICOMImageSequencePluginClass(DICOMPlugin):
         if reader.GetErrorCode() != vtk.vtkErrorCode.NoError:
             errorString = vtk.vtkErrorCode.GetStringFromErrorCode(reader.GetErrorCode())
             raise ValueError(
-                f"Could not read image {loadable.name} from file {filePath}. Error is: {errorString}")
+                f"Could not read image from file {filePath}. Error is: {errorString}")
 
         rasToIjk = reader.GetRasToIjkMatrix()
         ijkToRas = vtk.vtkMatrix4x4()

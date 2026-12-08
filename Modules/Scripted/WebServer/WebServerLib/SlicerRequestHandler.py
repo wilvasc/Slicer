@@ -688,7 +688,7 @@ space origin: %%origin%%
                 for instance in slicer.dicomDatabase.instancesForSeries(seriesUID):
                     files.append(slicer.dicomDatabase.fileForInstance(instance))
         loadables = DICOMUtils.getLoadablesFromFileLists([files])
-        loadedNodes = DICOMUtils.loadLoadables(loadLoadables)
+        loadedNodes = DICOMUtils.loadLoadables(loadables)
 
         print(f"Loaded {loadedUIDs}, and {loadedNodes}")
 

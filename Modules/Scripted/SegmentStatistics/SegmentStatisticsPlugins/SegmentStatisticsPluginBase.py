@@ -81,7 +81,7 @@ class SegmentStatisticsPluginBase:
         """
         if key not in self.keys:
             return None
-        return createMeasurementInfo(key, key, None)
+        return self.createMeasurementInfo(key, key, None, None)
 
     def setDefaultParameters(self, parameterNode, overwriteExisting=False):
         # enable plugin

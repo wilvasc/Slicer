@@ -1,3 +1,4 @@
+import logging
 import os
 import re
 
@@ -95,7 +96,7 @@ class ExtensionProject:
                     if confidence < 0.5:
                         logging.warning("%s: encoding detection confidence is %f:"
                                         " project contents might be corrupt" %
-                                        (path, confidence))
+                                        (cmakeFile, confidence))
 
             if encoding is None:
                 # If unable to determine encoding, skip unicode conversion... users
